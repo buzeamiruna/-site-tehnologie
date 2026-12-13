@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Importanța tehnologiilor informatice în societate și în viitor.">
+  <title>Tehnologia informației — prezentare</title>
+  <style>
+    :root {
+      --bg: #081225;
+      --panel: rgba(18, 35, 67, .78);
+      --text: #eef3ff;
+      --muted: #b6c4df;
+      --accent: #70d6c3;
+      --accent2: #8caeff;
+      --line: rgba(183, 204, 245, .18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(80, 129, 199, .22), transparent 30rem),
+        radial-gradient(circle at 10% 90%, rgba(68, 190, 166, .13), transparent 28rem),
+        var(--bg);
+    }
+    .shell { min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      width: min(1120px, 100%); margin: 0 auto; padding: 28px 28px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display:flex; align-items:center; gap:11px; font-size: .9rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .brand-mark { width: 11px; height: 11px; border-radius: 4px; background:var(--accent); box-shadow:0 0 22px rgba(112,214,195,.65); }
+    .counter { color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums; }
+    main { flex:1; display:grid; place-items:center; padding:24px 28px 34px; }
+    .slide {
+      width:min(1060px, 100%); min-height: min(690px, 76vh);
+      display:none; grid-template-columns: 1.05fr .95fr; align-items:center; gap:clamp(28px,5vw,70px);
+      padding:clamp(28px,5vw,64px); border:1px solid var(--line); border-radius:30px;
+      background:linear-gradient(145deg, rgba(20,39,73,.92), rgba(11,24,47,.88));
+      box-shadow:0 28px 90px rgba(0,0,0,.28); overflow:hidden;
+      animation:appear .45s ease both;
+    }
+    .slide.active { display:grid; }
+    @keyframes appear { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:translateY(0)} }
+    .eyebrow { color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0 0 18px; }
+    h1 { font-size:clamp(2.4rem,5.3vw,4.7rem); line-height:1.04; letter-spacing:-.055em; margin:0 0 24px; }
+    h1 span { color:var(--accent); }
+    h2 { font-size:clamp(1.7rem,3vw,2.5rem); letter-spacing:-.035em; margin:0 0 18px; }
+    .lead { color:#d5e0f5; font-size:clamp(1.05rem,1.6vw,1.28rem); line-height:1.75; margin:0; max-width:58ch; }
+    .visual {
+      min-height:390px; border-radius:24px; position:relative; overflow:hidden;
+      display:grid; place-items:center; background:linear-gradient(145deg,#172e55,#0c1a34);
+      border:1px solid rgba(190,211,255,.15);
+    }
+    .orbit { position:absolute; width:290px; height:290px; border:1px solid rgba(140,174,255,.35); border-radius:50%; }
+    .orbit:before,.orbit:after { content:""; position:absolute; inset:32px; border:1px solid rgba(112,214,195,.3); border-radius:50%; }
+    .orbit:after { inset:75px; border-color:rgba(140,174,255,.3); }
+    .core { z-index:1; width:118px; height:118px; display:grid; place-items:center; border-radius:30px; background:linear-gradient(145deg,#75ddc8,#4b9fbb); color:#07162a; font-size:3rem; box-shadow:0 0 65px rgba(112,214,195,.28); transform:rotate(-8deg); }
+    .node { position:absolute; z-index:2; width:66px; height:66px; display:grid; place-items:center; border-radius:20px; background:#1b3764; border:1px solid rgba(190,211,255,.25); font-size:1.7rem; box-shadow:0 12px 30px rgba(0,0,0,.2); }
+    .n1 { top:16%; left:18%; } .n2 { top:20%; right:15%; } .n3 { bottom:17%; left:20%; } .n4 { bottom:15%; right:18%; }
+    .cards { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-top:28px; }
+    .mini-card { padding:17px; border-radius:16px; background:rgba(255,255,255,.045); border:1px solid var(--line); }
+    .mini-card b { display:block; color:var(--accent); font-size:1rem; margin-bottom:6px; }
+    .mini-card span { color:var(--muted); font-size:.9rem; line-height:1.5; }
+    .list { display:grid; gap:13px; margin-top:26px; }
+    .point { display:flex; gap:13px; align-items:flex-start; color:#d5e0f5; line-height:1.55; }
+    .point i { flex:0 0 27px; height:27px; display:grid; place-items:center; border-radius:9px; background:rgba(112,214,195,.14); color:var(--accent); font-style:normal; font-weight:800; }
+    .future-art { width:100%; padding:28px; }
+    .future-art svg { width:100%; height:auto; display:block; }
+    footer {
+      width:min(1120px,100%); margin:0 auto; padding:0 28px 28px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .progress { display:flex; gap:8px; align-items:center; }
+    .dot { width:8px; height:8px; border-radius:99px; background:#34496d; transition:.2s; }
+    .dot.active { width:28px; background:var(--accent); }
+    .controls { display:flex; gap:10px; }
+    button { border:1px solid var(--line); color:var(--text); background:#172c50; padding:13px 20px; border-radius:14px; font:inherit; font-weight:650; cursor:pointer; transition:.2s; }
+    button:hover:not(:disabled) { transform:translateY(-2px); border-color:var(--accent); }
+    button:disabled { opacity:.35; cursor:not-allowed; }
+    button.next { background:var(--accent); color:#07172a; border-color:transparent; }
+    @media(max-width:760px) {
+      header { padding:22px 18px 8px; }
+      main { padding:16px 16px 24px; }
+      .slide { min-height:auto; grid-template-columns:1fr; padding:28px 23px; gap:25px; border-radius:22px; }
+      .visual { min-height:260px; }
+      .orbit { width:220px; height:220px; }
+      .node { width:54px; height:54px; border-radius:16px; }
+      .cards { grid-template-columns:1fr 1fr; }
+      footer { padding:0 18px 22px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after {animation:none!important; transition:none!important;} }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><span class="brand-mark"></span> Tehnologia informației</div>
+    <div class="counter" id="counter" aria-live="polite">01 / 03</div>
+  </header>
+
+  <main>
+    <!-- SLIDE 1 -->
+    <section class="slide active" aria-label="Slide 1 din 3">
+      <div>
+        <p class="eyebrow">01 — Tehnologia în societate</p>
+        <h1>O lume conectată prin <span>tehnologie.</span></h1>
+        <p class="lead">Tehnologiile informatice au devenit parte din viața de zi cu zi. Ne ajută să comunicăm rapid, să găsim informații, să învățăm și să rezolvăm sarcini care înainte necesitau mult mai mult timp.</p>
+        <div class="cards">
+          <div class="mini-card"><b>Comunicare</b><span>Ținem legătura indiferent de distanță.</span></div>
+          <div class="mini-card"><b>Acces la informație</b><span>Găsim rapid resurse și răspunsuri.</span></div>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="orbit"></div><div class="core">⌘</div>
+        <div class="node n1">✉</div><div class="node n2">◎</div><div class="node n3">⌕</div><div class="node n4">▤</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" aria-label="Slide 2 din 3">
+      <div>
+        <p class="eyebrow">02 — De ce avem nevoie de IT?</p>
+        <h2>Tehnologia face lucrurile mai simple și mai eficiente.</h2>
+        <p class="lead">Folosim tehnologia pentru a economisi timp, pentru a colabora și pentru a avea acces la servicii importante. În educație, medicină, transport, comerț și administrație, instrumentele digitale susțin activitățile de care depinde societatea.</p>
+        <div class="list">
+          <div class="point"><i>✓</i><span><b>Educație:</b> cursuri online, biblioteci digitale și învățare continuă.</span></div>
+          <div class="point"><i>✓</i><span><b>Sănătate:</b> programări, dosare electronice și echipamente moderne.</span></div>
+          <div class="point"><i>✓</i><span><b>Economie:</b> plăți rapide, magazine online și lucru la distanță.</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="future-art">
+          <svg viewBox="0 0 440 390" role="img" aria-label="Ilustrație cu oameni conectați prin tehnologie">
+            <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#70d6c3"/><stop offset="1" stop-color="#8caeff"/></linearGradient></defs>
+            <circle cx="220" cy="185" r="135" fill="none" stroke="#8caeff" stroke-opacity=".35" stroke-width="2"/>
+            <circle cx="220" cy="185" r="95" fill="none" stroke="#70d6c3" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 9"/>
+            <path d="M75 90 L180 160 L330 75 M95 290 L180 210 L345 285" fill="none" stroke="#8caeff" stroke-opacity=".55" stroke-width="3"/>
+            <rect x="150" y="115" width="140" height="135" rx="25" fill="#183760" stroke="url(#g)" stroke-width="3"/>
+            <rect x="174" y="140" width="92" height="63" rx="9" fill="#0b1a32"/>
+            <path d="M185 184 L205 164 L222 178 L249 151" fill="none" stroke="#70d6c3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M195 222 H245 M220 250 V265" stroke="#70d6c3" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="75" cy="90" r="25" fill="#70d6c3"/><circle cx="330" cy="75" r="25" fill="#8caeff"/>
+            <circle cx="95" cy="290" r="25" fill="#8caeff"/><circle cx="345" cy="285" r="25" fill="#70d6c3"/>
+            <g fill="#0b1a32" font-size="21" font-family="Arial" text-anchor="middle"><text x="75" y="98">✉</text><text x="330" y="83">+</text><text x="95" y="298">⌂</text><text x="345" y="293">↗</text></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" aria-label="Slide 3 din 3">
+      <div>
+        <p class="eyebrow">03 — Pregătiți pentru viitor</p>
+        <h2>Viitorul va avea nevoie de oameni care știu să folosească tehnologia.</h2>
+        <p class="lead">Pe măsură ce lumea se schimbă, competențele digitale vor fi tot mai importante. Este util să știm să căutăm și să verificăm informațiile, să folosim aplicații, să protejăm datele personale și să ne adaptăm la instrumente noi.</p>
+        <div class="list">
+          <div class="point"><i>01</i><span>Învățăm permanent și ne dezvoltăm competențele digitale.</span></div>
+          <div class="point"><i>02</i><span>Gândim critic și verificăm informațiile înainte să le distribuim.</span></div>
+          <div class="point"><i>03</i><span>Folosim tehnologia responsabil, sigur și creativ.</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="future-art">
+          <svg viewBox="0 0 440 390" role="img" aria-label="Ilustrație abstractă despre viitor și inovație">
+            <defs><linearGradient id="future" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#70d6c3"/><stop offset="1" stop-color="#8caeff"/></linearGradient></defs>
+            <path d="M70 310 C110 255 125 270 165 205 S235 175 265 120 S340 95 370 45" fill="none" stroke="url(#future)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M350 48 L372 42 L368 67" fill="none" stroke="#70d6c3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#17345d" stroke="#8caeff" stroke-width="2">
+              <circle cx="70" cy="310" r="22"/><circle cx="165" cy="205" r="22"/><circle cx="265" cy="120" r="22"/><circle cx="370" cy="45" r="22"/>
+            </g>
+            <g fill="#70d6c3"><circle cx="70" cy="310" r="7"/><circle cx="165" cy="205" r="7"/><circle cx="265" cy="120" r="7"/><circle cx="370" cy="45" r="7"/></g>
+            <path d="M75 350 H365" stroke="#8caeff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="5 8"/>
+            <text x="220" y="375" fill="#b6c4df" font-size="15" text-anchor="middle" letter-spacing="3">ÎNVĂȚARE • ADAPTARE • INOVAȚIE</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="progress" aria-label="Progres">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <div class="controls">
+      <button id="prev" type="button" disabled>← Înapoi</button>
+      <button id="next" class="next" type="button">Înainte →</button>
+    </div>
+  </footer>
+</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('.dot')];
+  const counter = document.getElementById('counter');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  let current = 0;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === current);
+      slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+    });
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+    counter.textContent = `${String(current + 1).padStart(2, '0')} / 03`;
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    next.textContent = current === slides.length - 1 ? 'Finalizat ✓' : 'Înainte →';
+  }
+  prev.addEventListener('click', () => showSlide(current - 1));
+  next.addEventListener('click', () => showSlide(current + 1));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') showSlide(current + 1);
+    if (event.key === 'ArrowLeft') showSlide(current - 1);
+  });
+  showSlide(0);
+</script>
+</body>
+</html>
